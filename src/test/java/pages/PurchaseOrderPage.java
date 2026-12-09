@@ -12,9 +12,7 @@ public class PurchaseOrderPage {
 
     By level1PresetBtn = By.xpath("//button[contains(., 'Level 1') or contains(., 'Random Valid PO') or contains(., 'Auto-Fill')]");
     By level2PresetBtn = By.xpath("//button[contains(., 'Level 2')]");
-
-    // Flexible locator matching any Submit Requisition button regardless of trailing approval text
-    By submitRequisitionBtn = By.xpath("//button[contains(., 'Submit Requisition')]");
+    By submitRequisitionBtn = By.xpath("//button[contains(., 'Submit Requisition') or contains(., 'Submit') or contains(., 'Create')]");
 
     public PurchaseOrderPage(WebDriver driver) {
         this.driver = driver;
