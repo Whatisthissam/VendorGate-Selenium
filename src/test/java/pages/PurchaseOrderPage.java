@@ -31,6 +31,7 @@ public class PurchaseOrderPage {
 
     public void createL2PurchaseOrder() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
         WebElement presetBtn = wait.until(ExpectedConditions.elementToBeClickable(level2PresetBtn));
         presetBtn.click();
         try { Thread.sleep(1000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
