@@ -33,6 +33,7 @@ public class PurchaseOrderPage {
 
     public void createL1PurchaseOrder() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
         WebElement presetBtn = wait.until(ExpectedConditions.elementToBeClickable(level1PresetBtn));
         presetBtn.click();
 
