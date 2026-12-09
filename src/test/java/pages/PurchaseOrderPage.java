@@ -24,9 +24,14 @@ public class PurchaseOrderPage {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         WebElement presetBtn = wait.until(ExpectedConditions.elementToBeClickable(level1PresetBtn));
         presetBtn.click();
-        try { Thread.sleep(1000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-        WebElement submitBtn = wait.until(ExpectedConditions.elementToBeClickable(submitRequisitionBtn));
-        submitBtn.click();
+
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        clickSubmitButton(wait);
     }
 
     public void createL2PurchaseOrder() {
