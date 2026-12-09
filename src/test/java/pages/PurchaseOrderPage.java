@@ -34,8 +34,13 @@ public class PurchaseOrderPage {
 
         WebElement presetBtn = wait.until(ExpectedConditions.elementToBeClickable(level2PresetBtn));
         presetBtn.click();
-        try { Thread.sleep(1000); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-        WebElement submitBtn = wait.until(ExpectedConditions.elementToBeClickable(submitRequisitionBtn));
-        submitBtn.click();
+
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        clickSubmitButton(wait);
     }
 }
