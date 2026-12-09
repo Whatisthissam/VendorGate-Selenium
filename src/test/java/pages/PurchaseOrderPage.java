@@ -20,6 +20,17 @@ public class PurchaseOrderPage {
         this.driver = driver;
     }
 
+    private void clickSubmitButton(WebDriverWait wait) {
+        WebElement submitBtn = wait.until(ExpectedConditions.presenceOfElementLocated(submitRequisitionBtn));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", submitBtn);
+
+        try {
+            wait.until(ExpectedConditions.elementToBeClickable(submitBtn)).click();
+        } catch (Exception e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", submitBtn);
+        }
+    }
+
     public void createL1PurchaseOrder() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         WebElement presetBtn = wait.until(ExpectedConditions.elementToBeClickable(level1PresetBtn));
