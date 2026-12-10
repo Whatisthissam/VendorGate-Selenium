@@ -1,6 +1,7 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -10,32 +11,33 @@ import java.time.Duration;
 public class VendorRegisterPage {
     WebDriver driver;
 
-    // Exact locator for the Auto-Fill button you showed in the screenshot
-    By autoFillBtn = By.xpath("//button[contains(., 'Auto-Fill Valid Vendor')]");
-
-    // Robust locator for Submit Registration
-    By submitBtn = By.xpath("//button[contains(., 'Submit Registration') or contains(., 'Submit') or contains(., 'Register')]");
+    By autoFillBtn = By.xpath("//button[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'auto-fill') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'fast-fill') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'autofill')]");
+    By submitBtn = By.xpath("//button[@type='submit' or contains(., 'Submit') or contains(., 'Register') or contains(., 'Save') or contains(., 'Create')]");
 
     public VendorRegisterPage(WebDriver driver) {
         this.driver = driver;
     }
 
+    private void safeClick(WebDriverWait wait, By locator) {
+        WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", el);
+        try {
+            wait.until(ExpectedConditions.elementToBeClickable(el)).click();
+        } catch (Exception e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", el);
+        }
+    }
+
     public void autofillAndSubmit() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        safeClick(wait, autoFillBtn);
 
-        // Step 1: Click the "Auto-Fill Valid Vendor" button
-        WebElement seedButton = wait.until(ExpectedConditions.elementToBeClickable(autoFillBtn));
-        seedButton.click();
-
-        // Brief pause to let form state settle and inputs populate completely
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
 
-        // Step 2: Click the submit button safely
-        WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(submitBtn));
-        submitButton.click();
+        safeClick(wait, submitBtn);
     }
 }

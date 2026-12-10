@@ -1,6 +1,7 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -10,11 +11,8 @@ import java.time.Duration;
 public class VendorNegativePage {
     WebDriver driver;
 
-    // Robust submit button locator matching any variation
-    By submitBtn = By.xpath("//button[contains(., 'Submit Registration') or contains(., 'Submit') or contains(., 'Register')]");
-
-    // Locator for error messages or alert banners
-    By errorMessage = By.xpath("//*[contains(text(), 'required') or contains(text(), 'error') or contains(text(), 'Invalid') or contains(@class, 'text-red')]");
+    By submitBtn = By.xpath("//button[@type='submit' or contains(., 'Submit') or contains(., 'Register') or contains(., 'Save') or contains(., 'Create')]");
+    By errorMessage = By.xpath("//*[contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'required') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'error') or contains(translate(., 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'invalid') or contains(@class, 'text-red')]");
 
     public VendorNegativePage(WebDriver driver) {
         this.driver = driver;
@@ -22,8 +20,13 @@ public class VendorNegativePage {
 
     public void clickSubmitWithoutFilling() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-        WebElement submitButton = wait.until(ExpectedConditions.elementToBeClickable(submitBtn));
-        submitButton.click();
+        WebElement submitButton = wait.until(ExpectedConditions.presenceOfElementLocated(submitBtn));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", submitButton);
+        try {
+            wait.until(ExpectedConditions.elementToBeClickable(submitButton)).click();
+        } catch (Exception e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", submitButton);
+        }
     }
 
     public boolean isErrorDisplayed() {
